@@ -2,6 +2,9 @@
   "name": "wayfinder-kh2fm",
   "version": "1.0.0",
   "private": true,
-  "description": "A recording companion for Kingdom Hearts II, Final Fantasy IX, and Spider-Man CTNS",
-  "scripts": {"start": "python -m http.server 4173 --bind 127.0.0.1", "check": "node --check app.js && node --check episodes.js && node --check route-details.js && node --check progress.js && node --check guide-view.js && node --check games.js && node --check library-view.js && node --check ff9-roadmap.js && node --check spiderman-roadmap.js && node dataset-test.js"}
+  "description": "A recording companion for KH2FM, Final Fantasy Resonance and Half-Life 2",
+  "scripts": {
+    "start": "python -m http.server 4173 --bind 127.0.0.1",
+    "check": "node --check app.js && node --check episodes.js && node --check route-details.js && node --check progress.js && node --check guide-view.js && node --check games.js && node --check library-view.js && node --check ff-resonance-roadmap.js && node --check half-life-2-roadmap.js && node dataset-test.js"
+  }
 }

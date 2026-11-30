@@ -21,6 +21,7 @@ const recordingTime = e => `${e.timing.recordingMin}–${e.timing.recordingMax} 
 function timingNote(e) {
   if (e.id <= 4) return 'Existing recording: keep your actual edit and duration. This estimate is a reconstruction, not a request to re-record.';
   if (e.kind === 'watch') return 'Movie footage, text bridges, credits where scheduled, and commentary are included. Pause for discussion; keep every scene. Chapter boundaries take priority over the estimate.';
+  if (e.id >= 11 && e.id <= 43) return 'Assumes level 99, all items and strong weapons already available. No leveling, equipment farming or collection time is budgeted. Keep all story scenes, travel, puzzles and timed events. Level does not replace Form, Summon or story unlock requirements. Boss retries may exceed the recording budget, especially Data battles and Lingering Will.';
   if (e.kind === 'endgame') return 'Includes introductions, complete winning fights, and useful learning attempts. First clears may need several sessions and exceed this budget. Repetitive grinding is additional.';
   return 'Includes all cutscenes and commentary. Episode length is flexible: finish the listed story chapter without skipping scenes. Recording allows extra retries; repetitive grinding is additional.';
 }

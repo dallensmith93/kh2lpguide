@@ -1,5 +1,5 @@
 /** Canonical data contract for the two additional roadmaps. */
-export type RoadmapGameId = 'ff9' | 'spiderman-ctns';
+export type RoadmapGameId = 'ff-resonance' | 'half-life-2';
 export type GameId = 'kh2fm' | RoadmapGameId;
 export interface Episode {
   episodeNumber: number;

@@ -304,6 +304,15 @@ const KH_EPISODES = Array.from({length:45}, (_, index) => {
   if(id===22) base={...base,title:'The Experiment and Atlantica — Ursula’s Revenge'};
   if(id===26) base={...base,title:'Pooh and Atlantica — A New Day Is Dawning'};
   const [start,prep,objectives,cutscenes,tactics,commentary,pickups]=DETAILS[id];
-  const [editedMin,editedMax,recordingMin,recordingMax]=FULL_SCENE_TIMES[index];
+  let [editedMin,editedMax,recordingMin,recordingMax]=FULL_SCENE_TIMES[index];
+  // Level 99, complete inventory and strong weapons from episode 11 onward.
+  // Scenes, travel, puzzles and timed events retain their full duration.
+  if(id>=11 && id<=43) {
+    const saving=id<=30?10:id===34?10:id===35?10:15;
+    editedMin=Math.max(15,editedMin-saving);
+    editedMax=Math.max(editedMin+10,editedMax-saving);
+    recordingMin=editedMin+5;
+    recordingMax=editedMax+(id<=30?15:id<=35?30:60);
+  }
   return {...base,id,kind:id>=44?'watch':id<=30?'story':'endgame',start,prep,objectives,cutscenes,tactics,commentary,pickups,encounters:tactics.map(([name,text])=>`${name}: ${text}`).join(' '),timing:{editedMin,editedMax,recordingMin,recordingMax}};
 });
